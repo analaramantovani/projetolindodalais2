@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('novo') }}">Adicionar Livro</a>
+            <a href="{{ url_for('cadastro') }}">Cadastrar Usuário</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a class="btn btn-outline-info" href="{{ url_for('listar_usuarios') }}">Listar Usuários</a>
+
+        </nav>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h1>Bem-vindo à Biblioteca Central</h1>
+            <p>Explore milhares de títulos em diversos gêneros e autores renomados. Aqui, o conhecimento está sempre ao seu alcance.</p>
+        </section>
+
+        <section class="featured-books">
+            <h2>Destaques da Semana</h2>
+            <div class="book-list">
+                <article class="book-item">
+                    <h3>Dom Casmurro</h3>
+                    <p>Autor: Machado de Assis</p>
+                    <p>Um dos maiores clássicos da literatura brasileira, explorando a complexidade das relações humanas.</p>
+                </article>
+                <article class="book-item">
+                    <h3>1984</h3>
+                    <p>Autor: George Orwell</p>
+                    <p>Um romance distópico que retrata um futuro totalitário e a luta pela liberdade individual.</p>
+                </article>
+                <article class="book-item">
+                    <h3>O Pequeno Príncipe</h3>
+                    <p>Autor: Antoine de Saint-Exupéry</p>
+                    <p>Uma fábula poética que toca corações de todas as idades com lições sobre amor e amizade.</p>
+                </article>
+            </div>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </main>
+</body>
+</html>
